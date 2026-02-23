@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleek Real Estate | RG Properties</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --primary-blue: #5a677d;
+            --apple-ease: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&q=80&w=2000');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+            color: white;
+            scroll-behavior: smooth; /* This makes the scroll glide */
+        }
+
+        /* --- Global Glass Effect --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s var(--apple-ease), box-shadow 0.4s var(--apple-ease);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background: rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo-img {
+            height: 200px; /* Adjusted to make the detailed logo visible */
+            width: auto;
+            display: block;
+            transition: transform 0.3s ease;
+            .logo-img:hover {
+    transform: scale(1.04); /* Logo slightly grows when hovered */
+}
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            animation: fadeInUp 1s var(--apple-ease);
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            background: #3a75e0;
+            box-shadow: 0 0 20px rgba(74, 137, 243, 0.4);
+        }
+
+        /* --- Why Choose Us --- */
+        .why-us {
+            padding: 8rem 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .feature-item {
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .img-glass {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* --- Property Grid --- */
+        .properties {
+            padding: 6rem 10%;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            padding: 1.5rem;
+            text-align: left;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 1.2rem;
+        }
+
+        /* --- Testimonial --- */
+        .testimonial {
+            margin: 4rem 10%;
+            padding: 4rem;
+            text-align: center;
+        }
+
+        .testimonial img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+            border: 2px solid white;
+            object-fit: cover;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 6rem 10%;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(20px);
+        }
+
+        footer ul { list-style: none; }
+        footer ul li { opacity: 0.7; margin-bottom: 0.8rem; font-size: 0.9rem; }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s var(--apple-ease);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <img src="4432F3DF-7292-43CA-8E10-85ADA76CC57B.PNG" alt="RG Properties Logo" class="logo-img">
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Ideal Property Awaits!</h1>
+            <p>Find various properties that suit your preferences. Experience modern living with a glassmorphic aesthetic designed for the future.</p>
+            <a href="#contact-footer" class="btn-primary">contact us</a>
+        </div>
+    </section>
+
+    <section class="why-us reveal">
+        <div>
+            <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Why Choose Us!</h2>
+            <div class="feature-item glass-card">
+                <h3 style="margin-bottom: 0.5rem;">Transparent Communication</h3>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Commitment to open and consistent interaction.</p>
+            </div>
+            <div class="feature-item glass-card">
+                <h3 style="margin-bottom: 0.5rem;">Expertise & Experience</h3>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Industry-leading property management strategies.</p>
+            </div>
+        </div>
+        <div class="why-grid">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=400" class="img-glass" alt="Interior">
+            <img src="https://images.unsplash.com/photo-1591474200742-8e512e6f98f8?q=80&w=1548&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="img-glass" style="margin-top: 30px;" alt="Interior">
+        </div>
+    </section>
+
+    <section class="properties reveal">
+        <span style="color: var(--primary-blue); font-weight: 700; text-transform: uppercase; font-size: 0.8rem;">Top Demanded</span>
+        <h2 style="font-size: 2.5rem;">WE DEAL IN</h2>
+        <div class="grid">
+            <div class="card glass-card">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=400" alt="House">
+                <div style="display:flex; justify-content: space-between; font-weight: 600;"><span>Villas</span></div>
+                <p style="opacity: 0.7; font-size: 0.8rem;">starting from 400,000</p>
+            </div>
+            <div class="card glass-card">
+                <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1470&auto=format&fit=crop" alt="Apartment">
+                <div style="display:flex; justify-content: space-between; font-weight: 600;"><span>Apartments</span></div>
+                <p style="opacity: 0.7; font-size: 0.8rem;">starting from 250,000</p>
+            </div>
+            <div class="card glass-card">
+                <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?q=80&w=1548&auto=format&fit=crop" alt="Rental">
+                <div style="display:flex; justify-content: space-between; font-weight: 600;"><span>Rentals</span></div>
+                <p style="opacity: 0.7; font-size: 0.8rem;">starting from 7,000</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial glass-card reveal">
+        <img src="https://images.unsplash.com/photo-1568016002953-5827f8f30e16?q=80&w=1539&auto=format&fit=crop" alt="User">
+        <p style="font-size: 1.4rem; font-weight: 300;">"Finally I have found my dream house. The service was good and polite. Simply The Best!"</p>
+    </section>
+
+    <footer id="contact-footer">
+        <div>
+            <img src="4432F3DF-7292-43CA-8E10-85ADA76CC57B.PNG" alt="Logo" style="height: 200px; margin-bottom: 1rem;">
+            <p style="font-size: 0.8rem; opacity: 0.6;"></p>
+        </div>
+        <div>
+            <h4 style="margin-bottom: 1.5rem;">About Us</h4>
+            <ul><li>Properties</li><li>Services</li><li>What we do</li></ul>
+        </div>
+        <div>
+            <h4 style="margin-bottom: 1.5rem;">Support</h4>
+            <ul><li>Help Center</li><li>Privacy policy</li></ul>
+        </div>
+        <div>
+            <h4 style="margin-bottom: 1.5rem;">Email</h4>
+            <p style="opacity: 0.7;">rgpropertiesofficial09@gmail.com</p>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const revealTop = reveal.getBoundingClientRect().top;
+                if (revealTop < windowHeight - 150) {
+                    reveal.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
